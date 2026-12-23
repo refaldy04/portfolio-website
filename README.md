@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio website
 
-## Getting Started
+A portfolio built with Next.js 16, React 19, and Tailwind CSS 3.
 
-First, run the development server:
+## Requirements
+
+Use Node.js 24 LTS (see `.nvmrc`) and npm. The project requires Node.js 22.13 or later.
+
+## Development
+
+```bash
+npm ci
+```
+
+Copy `.env.example` to `.env.local` and configure the contact form:
+
+- `RESEND_API_KEY`: your Resend API key.
+- `FROM_EMAIL`: a sender email address on a domain verified with Resend, without a display name or angle brackets.
+
+The website can build and run without these variables. The contact endpoint returns HTTP 503 until both are configured.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm audit --omit=dev
+```
 
-## Learn More
+Next.js 16 no longer provides `next lint` or runs linting during builds, so run the lint command separately. Production builds download the Inter font through `next/font/google` and need access to Google Fonts.
 
-To learn more about Next.js, take a look at the following resources:
+## Production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm ci
+npm run lint
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Configure the same environment variables on the deployment platform. Redeploy after updating dependencies so the running website uses the patched version.

@@ -1,11 +1,4 @@
-// "use client";
-
 import React from "react";
-// import dynamic from "next/dynamic";
-
-// const AnimatedNumbers = dynamic(() => import("react-animated-numbers"), {
-//   ssr: false,
-// });
 
 const achievementsList = [
   {
@@ -39,18 +32,6 @@ const AchievementSection = () => {
           >
             <h2 className="text-white text-4xl font-bold flex flex-row">
               {achievement.prefix}
-              {/* <AnimatedNumbers
-                includeComma
-                animateToNumber={achievement.value}
-                locale="en-US"
-                configs={(number, index) => {
-                  return {
-                    mass: 1,
-                    tension: 140 * (index + 1),
-                    friction: 100,
-                  };
-                }}
-              /> */}
               {achievement.value}
               {achievement.postfix}
             </h2>
