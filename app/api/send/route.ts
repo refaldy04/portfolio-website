@@ -10,12 +10,13 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function renderContactEmail(subject: string, message: string) {
+function renderContactEmail(email: string, subject: string, message: string) {
   return [
-    `<h1>${escapeHtml(subject)}</h1>`,
-    "<p>Thank you for contacting us!</p>",
-    "<p>New message submitted:</p>",
-    `<p>${escapeHtml(message)}</p>`,
+    "<h1>New portfolio contact message</h1>",
+    `<p><strong>Visitor email:</strong> ${escapeHtml(email)}</p>`,
+    `<p><strong>Subject:</strong> ${escapeHtml(subject)}</p>`,
+    "<p><strong>Message:</strong></p>",
+    `<p>${escapeHtml(message).replace(/\r\n|\r|\n/g, "<br />")}</p>`,
   ].join("");
 }
 
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
   if (!apiKey || !fromEmail) {
     return NextResponse.json(
       { error: "Email service is not configured." },
-      { status: 503 }
+      { status: 503 },
     );
   }
 
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
     ) {
       return NextResponse.json(
         { error: "Invalid contact form data." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -51,15 +52,22 @@ export async function POST(req: Request) {
       from: `Web Portfolio <${fromEmail}>`,
       to: ["refaldybanggana@gmail.com"],
       replyTo: email,
-      subject: subject,
-      text: `${subject}\n\nThank you for contacting us!\n\nNew message submitted:\n${message}`,
-      html: renderContactEmail(subject, message),
+      subject: `[Portfolio] ${subject}`,
+      text: [
+        "New portfolio contact message",
+        `Visitor email: ${email}`,
+        `Subject: ${subject}`,
+        "Message:",
+        message,
+        "Click Reply to respond directly to the visitor.",
+      ].join("\n\n"),
+      html: renderContactEmail(email, subject, message),
     });
 
     if (error) {
       return NextResponse.json(
         { error: "Failed to send email." },
-        { status: 502 }
+        { status: 502 },
       );
     }
 
@@ -67,7 +75,7 @@ export async function POST(req: Request) {
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to send email." },
-      { status: error instanceof SyntaxError ? 400 : 500 }
+      { status: error instanceof SyntaxError ? 400 : 500 },
     );
   }
 }
