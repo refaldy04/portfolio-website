@@ -42,12 +42,14 @@ const HeroSection = () => {
           transition={{ duration: 0.5 }}
           className="col-span-4 place-self-center mt-4 lg:mt-0"
         >
-          <div className="rounded-full bg-[#181818] flex justify-center w-fit">
+          <div className="aspect-square w-[300px] max-w-full overflow-hidden rounded-full bg-[#181818]">
             <Image
-              src="/images/cuties.png"
-              alt="hero image"
+              src="/images/profile-picture.png"
+              alt="Profile picture"
               width={300}
               height={300}
+              className="h-full w-full object-cover"
+              loading="eager"
             />
           </div>
         </motion.div>
