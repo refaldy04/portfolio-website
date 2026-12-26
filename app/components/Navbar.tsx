@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState } from "react";
 import NavLink from "./NavLink";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
@@ -29,9 +30,17 @@ const Navbar = () => {
       <div className="flex container lg:py-4 flex-wrap items-center justify-between mx-auto p-4">
         <Link
           href="/"
-          className="text-2xl md:text-5xl text-white font-semibold"
+          className="block shrink-0"
+          aria-label="Home"
         >
-          LOGO
+          <Image
+            src="/images/logo.png"
+            alt="Portfolio logo"
+            width={56}
+            height={56}
+            className="h-12 w-12 rounded-lg bg-white p-1 object-contain md:h-14 md:w-14"
+            loading="eager"
+          />
         </Link>
         <div className="mobile-menu block md:hidden">
           {!navbarOpen ? (
